@@ -28,3 +28,12 @@ group :production do
   gem 'pg', '~> 0.2'
   gem 'rails_12factor'
 end
+
+# HTTP client for TMDb API
+gem 'faraday', '1.8.0'
+
+group :test do
+  gem 'rails-controller-testing'
+  gem 'guard-rspec'
+  gem 'webmock', '2.3.2'
+end

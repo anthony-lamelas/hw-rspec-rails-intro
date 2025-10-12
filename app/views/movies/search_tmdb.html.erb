@@ -33,4 +33,37 @@
   <%= link_to 'Back to home page', movies_path, class: 'btn btn-secondary col-2 ms-2' %>
   
 <% end %>
+
+<% if @movies && @movies.any? %>
+  <table class="table table-striped col-md-12" id="search_movies">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Rating</th>
+        <th>Release Date</th>
+        <th>Overview</th>
+        <th>Add</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @movies.each do |movie| %>
+        <tr>
+          <td><%= movie['title'] %></td>
+          <td><%= movie['rating'] %></td>
+          <td><%= movie['release_date'] %></td>
+          <td><%= movie['overview'] %></td>
+          <td>
+            <%= form_tag add_movie_path, method: :post do %>
+              <%= hidden_field_tag :title, movie['title'] %>
+              <%= hidden_field_tag :rating, movie['rating'] %>
+              <%= hidden_field_tag :release_date, movie['release_date'] %>
+              <%= hidden_field_tag :overview, movie['overview'] %>
+              <%= submit_tag 'Add movie', class: 'btn btn-primary' %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
 </div>

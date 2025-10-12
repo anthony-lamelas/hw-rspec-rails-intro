@@ -46,7 +46,40 @@ class MoviesController < ApplicationController
   end
 
   def search_tmdb
-    @movies = Movie.find_in_tmdb(params[:search_terms])
+    
+    if params[:title].nil? && params[:release_year].nil? && params[:language].nil?
+      @movies = []
+      return
+    end
+
+    if params[:title].to_s.strip.empty?
+      flash[:warning] = 'Please fill in all required fields!'
+      @movies = []
+      return
+    end
+
+    query = {
+      title: params[:title],
+      release_year: params[:release_year],
+      language: params[:language]
+    }
+
+    @movies = Movie.find_in_tmdb(query)
+    if @movies.nil? || @movies.empty?
+      flash[:warning] = 'No movies found with given parameters!'
+    end
+  end
+
+  def add_movie
+    movie_params = params.permit(:title, :rating, :release_date, :overview)
+    movie = Movie.create!(
+      title: movie_params[:title],
+      rating: movie_params[:rating].presence || 'R',
+      description: movie_params[:overview],
+      release_date: movie_params[:release_date]
+    )
+    flash[:notice] = "#{movie.title} was successfully added to RottenPotatoes."
+    redirect_to search_tmdb_path
   end
 
   private

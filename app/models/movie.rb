@@ -20,7 +20,8 @@ class Movie < ApplicationRecord
       year = search_terms[:release_year].to_s
       language = search_terms[:language].to_s
 
-      query_params = { api_key: 'test_key', query: title }
+      api_key = ENV['TMDB_API_KEY'].to_s
+      query_params = { api_key: api_key, query: title }
       query_params[:year] = year unless year.empty?
       query_params[:language] = language unless language.empty? || language == 'all'
 

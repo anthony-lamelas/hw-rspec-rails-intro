@@ -1,4 +1,6 @@
 class MoviesController < ApplicationController
+  ALLOWED_SORTS = %w[id title release_date].freeze
+
   before_action :force_index_redirect, only: [:index]
 
   def show
@@ -101,6 +103,7 @@ class MoviesController < ApplicationController
   end
 
   def sort_by
-    params[:sort_by] || session[:sort_by] || 'id'
+    requested = params[:sort_by] || session[:sort_by]
+    ALLOWED_SORTS.include?(requested) ? requested : 'id'
   end
 end

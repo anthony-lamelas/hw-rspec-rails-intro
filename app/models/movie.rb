@@ -6,7 +6,11 @@ class Movie < ApplicationRecord
     %w[G PG PG-13 R]
   end
 
+  SORTABLE_COLUMNS = %w[id title release_date].freeze
+
   def self.with_ratings(ratings, sort_by)
+    sort_by = 'id' unless SORTABLE_COLUMNS.include?(sort_by.to_s)
+    sort_by = sort_by.to_sym
     if ratings.nil?
       all.order sort_by
     else
